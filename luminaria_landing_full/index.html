@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuminariA - Historias de Amor Auténticas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { font-family: 'Poppins', sans-serif !important; }
+    body {
+      background: #F5EEDC;
+      color: #512DA8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    header {
+      background: rgba(81,45,168,0.8);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+    }
+    .cta-btn {
+      background: #512DA8;
+      color: #fff;
+      border-radius: 9999px;
+      padding: .75rem 1.5rem;
+      font-weight: 500;
+      transition: all .3s ease;
+    }
+    .cta-btn:hover {
+      background: #04395E;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    h1, h2, h3, h4, h5, h6 { color: #04395E; }
+    p { color: #512DA8; }
+    video { border-radius: 12px; background: #000; }
+    .faq-item { border-bottom: 1px solid rgba(0,0,0,0.1); }
+    .faq-content { max-height: 0; overflow: hidden; transition: all .3s ease; opacity: 0; }
+    .faq-content.open { max-height: 300px; opacity: 1; }
+    .faq-arrow { transition: transform 0.3s ease; }
+    .faq-arrow.rotated { transform: rotate(45deg); }
+    video::-webkit-media-controls,
+    video::-webkit-media-controls-enclosure {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="fixed top-4 left-4 right-4 z-50 mx-auto max-w-6xl">
+    <div class="px-6 py-3 flex justify-between items-center">
+      <img src="https://res.cloudinary.com/dbwnsmfmo/image/upload/v1756697798/luminaria_byn_c313fw.png" alt="LuminariA" class="h-12" />
+      <button onclick="scrollToSection('cta')" class="cta-btn">Agenda tu llamada</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="min-h-screen flex flex-col items-center justify-center px-8 pt-24 text-center">
+    <h1 class="text-3xl md:text-5xl font-semibold mb-6">¿De verdad quieres tener una boda que se vea auténtica?</h1>
+    
+    <!-- Video -->
+    <div class="w-full max-w-3xl mb-8">
+      <video 
+        autoplay 
+        loop 
+        playsinline 
+        id="luminariaVideo" 
+        style="width:100%;aspect-ratio:16/9;object-fit:cover;">
+        <source src="https://res.cloudinary.com/dbwnsmfmo/video/upload/v1756615330/0830_1_1_ky10dp.mp4" type="video/mp4" />
+        Tu navegador no soporta el video.
+      </video>
+    </div>
+
+    <button onclick="scrollToSection('cta')" class="cta-btn">Cuéntame tu historia de amor</button>
+  </section>
+
+  <!-- Cita -->
+  <section class="py-16 px-8 text-center">
+    <blockquote class="text-xl italic text-gray-700">“si tengo luz y con que capturarla voy a buscar la manera de hacer magia”</blockquote>
+    <p class="mt-4 font-semibold">– Simón Castro</p>
+  </section>
+
+  <!-- FAQ estilo artístico -->
+  <section id="faq" class="py-16 px-8">
+    <div class="container mx-auto max-w-4xl">
+      <h2 class="text-2xl md:text-3xl font-semibold text-center mb-12">Preguntas que quizá te hagas antes de casarte (y sus respuestas mágicas)</h2>
+      <div class="space-y-2">
+
+        <div class="faq-item">
+          <button onclick="toggleFAQ(0)" class="w-full text-left py-4 flex justify-between items-center">
+            <span class="text-lg font-medium">¿Y si mi boda es poco convencional?</span>
+            <span class="faq-arrow text-xl">+</span>
+          </button>
+          <div class="faq-content pb-4">
+            <p>Mejor. Las bodas “perfectas de catálogo” son aburridas. Lo raro, auténtico y distinto es donde aparece la magia.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button onclick="toggleFAQ(1)" class="w-full text-left py-4 flex justify-between items-center">
+            <span class="text-lg font-medium">¿Y si no soy fotogénico?</span>
+            <span class="faq-arrow text-xl">+</span>
+          </button>
+          <div class="faq-content pb-4">
+            <p>No busco que actúes, busco capturar lo real. Spoiler: lo auténtico siempre es más bello que lo posado.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button onclick="toggleFAQ(2)" class="w-full text-left py-4 flex justify-between items-center">
+            <span class="text-lg font-medium">¿Y si llueve el día de mi boda?</span>
+            <span class="faq-arrow text-xl">+</span>
+          </button>
+          <div class="faq-content pb-4">
+            <p>Tendremos la mejor excusa para hacer fotos que nadie más tiene. La lluvia es un filtro natural de emociones.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button onclick="toggleFAQ(3)" class="w-full text-left py-4 flex justify-between items-center">
+            <span class="text-lg font-medium">¿Trabajas solo fotos o también video?</span>
+            <span class="faq-arrow text-xl">+</span>
+          </button>
+          <div class="faq-content pb-4">
+            <p>Ambas. La luz no se limita a un fotograma, también puede bailar en movimiento.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button onclick="toggleFAQ(4)" class="w-full text-left py-4 flex justify-between items-center">
+            <span class="text-lg font-medium">¿Y si quiero algo fuera de lo común (colores, locaciones, performances)?</span>
+            <span class="faq-arrow text-xl">+</span>
+          </button>
+          <div class="faq-content pb-4">
+            <p>Me apunto. Lo diferente es lo que me inspira, así que trae todas tus locuras a la mesa.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button onclick="toggleFAQ(5)" class="w-full text-left py-4 flex justify-between items-center">
+            <span class="text-lg font-medium">¿Y si quiero fotos como de revista, pero sin perder lo nuestro?</span>
+            <span class="faq-arrow text-xl">+</span>
+          </button>
+          <div class="faq-content pb-4">
+            <p>Es justo lo que hago: arte que parece editorial, pero sin que tengas que fingir ser modelo. Tú solo vives, yo capturo.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Final con Cal.com -->
+  <section id="cta" class="py-16 px-8 text-center">
+    <h2 class="text-2xl md:text-3xl font-semibold mb-6">Agenda tu encuentro con LuminariA</h2>
+    <p class="mb-8">Comparte tu historia y creemos recuerdos auténticos juntos.</p>
+    <div style="width:100%;min-height:600px;height:auto;overflow:visible" id="my-cal-inline-reunion-presencial"></div>
+    <script type="text/javascript">
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", "reunion-presencial", {origin:"https://app.cal.com"});
+
+      Cal.ns["reunion-presencial"]("inline", {
+        elementOrSelector:"#my-cal-inline-reunion-presencial",
+        config: {"layout":"month_view"},
+        calLink: "simon-castro-fotografo/reunion-presencial",
+      });
+
+      Cal.ns["reunion-presencial"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+    </script>
+  </section>
+
+  <script>
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:'smooth'});
+    }
+
+    // FAQ toggle
+    function toggleFAQ(index) {
+      const contents = document.querySelectorAll('.faq-content');
+      const arrows = document.querySelectorAll('.faq-arrow');
+      contents[index].classList.toggle('open');
+      const isOpen = contents[index].classList.contains('open');
+      arrows[index].textContent = isOpen ? '−' : '+';
+      arrows[index].classList.toggle('rotated', isOpen);
+    }
+
+    // Video logic: autoplay con sonido, sin controles y no muteable
+    const vid = document.getElementById("luminariaVideo");
+
+    function ensureUnmutedPlay() {
+      vid.muted = false;
+      vid.volume = 1.0;
+      const p = vid.play();
+      if (p && typeof p.then === "function") {
+        p.catch(() => {
+          const kickstart = () => {
+            vid.muted = false;
+            vid.play();
+            window.removeEventListener("click", kickstart);
+            window.removeEventListener("touchstart", kickstart);
+          };
+          window.addEventListener("click", kickstart, { once: true });
+          window.addEventListener("touchstart", kickstart, { once: true });
+        });
+      }
+    }
+    ensureUnmutedPlay();
+
+    // Bloquear tecla 'm' (mute)
+    document.addEventListener('keydown', e => {
+      if (e.key.toLowerCase() === 'm') e.preventDefault();
+    });
+  </script>
+</body>
+</html>
